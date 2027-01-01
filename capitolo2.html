@@ -617,5 +617,167 @@
   resetGame();
 })();
 </script>
+
+<!-- Script 2: Diario di Bordo PDF (jsPDF) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+  (function () {
+    const form = document.getElementById('diario-form');
+    const dateInput = document.getElementById('d-data');
+
+    if (dateInput && !dateInput.value) {
+      dateInput.value = new Date().toISOString().split('T')[0];
+    }
+
+    function cleanText(str) {
+      return (str || '')
+        .replace(/[\u2018\u2019]/g, "'")
+        .replace(/[\u201C\u201D]/g, '"')
+        .replace(/[\u2013\u2014]/g, '-')
+        .trim();
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        alert('Errore nel caricamento del generatore PDF. Controlla la connessione internet e riprova.');
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+
+      const nome = cleanText(document.getElementById('d-nome').value);
+      const classe = cleanText(document.getElementById('d-classe').value);
+      const dataRaw = document.getElementById('d-data').value;
+      const dataFormatted = dataRaw ? dataRaw.split('-').reverse().join('/') : '';
+      const compagni = cleanText(document.getElementById('d-compagni').value) || 'Non indicati';
+      const ruolo1 = cleanText(document.getElementById('d-ruolo1').value) || '-';
+      const ruolo2 = cleanText(document.getElementById('d-ruolo2').value) || '-';
+      const autovalEl = document.querySelector('input[name="d-autoval"]:checked');
+      const autoval = autovalEl ? cleanText(autovalEl.value) : 'Non indicata';
+
+      const marginX = 18;
+      const maxWidth = 174;
+      const pageBottom = 278;
+      let y = 20;
+
+      function checkPageBreak(neededHeight) {
+        if (y + neededHeight > pageBottom) {
+          doc.addPage();
+          y = 20;
+        }
+      }
+
+      // Intestazione
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(16);
+      doc.setTextColor(29, 78, 216);
+      doc.text('UdA Elements of AI - Diario di Bordo', marginX, y);
+      y += 7;
+
+      doc.setFontSize(11);
+      doc.setTextColor(71, 85, 105);
+      doc.text('Capitolo 2: Risoluzione dei problemi di IA', marginX, y);
+      y += 8;
+
+      // Riquadro dati studente e gruppo
+      doc.setDrawColor(203, 213, 225);
+      doc.setFillColor(248, 250, 252);
+      doc.roundedRect(marginX, y, maxWidth, 21, 2, 2, 'FD');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9.5);
+      doc.setTextColor(30, 41, 59);
+      doc.text('Studente: ' + nome, marginX + 4, y + 6);
+      doc.text('Classe: ' + classe, marginX + 105, y + 6);
+      doc.text('Data: ' + dataFormatted, marginX + 138, y + 6);
+      doc.setFont('helvetica', 'normal');
+      doc.text('Gruppo: ' + compagni + '  |  Ruoli: Ora 1 (' + ruolo1 + '), Ora 2 (' + ruolo2 + ')', marginX + 4, y + 14);
+      y += 28;
+
+      function addSectionTitle(title) {
+        checkPageBreak(14);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(11.5);
+        doc.setTextColor(29, 78, 216);
+        doc.text(cleanText(title), marginX, y);
+        y += 2;
+        doc.setDrawColor(226, 232, 240);
+        doc.line(marginX, y, marginX + maxWidth, y);
+        y += 6;
+      }
+
+      function addQA(question, answer) {
+        const qLines = doc.splitTextToSize(cleanText(question), maxWidth);
+        const ansText = cleanText(answer) || '(Nessuna risposta inserita)';
+        const aLines = doc.splitTextToSize(ansText, maxWidth);
+
+        checkPageBreak((qLines.length * 5) + 12);
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9.5);
+        doc.setTextColor(30, 41, 59);
+        doc.text(qLines, marginX, y);
+        y += qLines.length * 4.8 + 1.5;
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10);
+        doc.setTextColor(51, 65, 85);
+
+        for (let i = 0; i < aLines.length; i++) {
+          checkPageBreak(6);
+          doc.text(aLines[i], marginX, y);
+          y += 5;
+        }
+        y += 5;
+      }
+
+      addSectionTitle('Sezione A - Missione 1: Spazio degli stati');
+      addQA(
+        '1. Spiegazione ed esempio di stato, transizione e spazio degli stati:',
+        document.getElementById('d-q1').value
+      );
+
+      addSectionTitle('Sezione B - Missione 2: Giochi e Minimax');
+      addQA(
+        "2. Algoritmo Minimax (dal basso verso l'alto, differenza tra MAX e MIN):",
+        document.getElementById('d-q2').value
+      );
+      addQA(
+        '3. Limiti computazionali nei giochi complessi (scacchi/Go) e ruolo delle euristiche:',
+        document.getElementById('d-q3').value
+      );
+
+      addSectionTitle('Sezione C - Lavoro di gruppo e Riflessione civica');
+      addQA(
+        '4. Esercizio piu difficile e strategia usata dal gruppo per sbloccarlo:',
+        document.getElementById('d-q4').value
+      );
+      addQA(
+        '5. Riflessione civica: rischi nel ridurre problemi umani complessi a un punteggio algoritmico:',
+        document.getElementById('d-q5').value
+      );
+
+      addSectionTitle('Sezione D - Ponte verso Genially e Autovalutazione');
+      addQA(
+        '6. Idea di scelta/bivio narrativo per il gioco su Genially:',
+        document.getElementById('d-q6').value
+      );
+      addQA(
+        '7. Livello di sicurezza sui concetti del Capitolo 2:',
+        autoval
+      );
+
+      const note = cleanText(document.getElementById('d-note').value);
+      if (note) {
+        addQA('Note o dubbi per il docente:', note);
+      }
+
+      const safeName = nome.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '') || 'Studente';
+      doc.save('Diario_Cap2_' + safeName + '.pdf');
+    });
+  })();
+  </script>
 </body>
 </html>
