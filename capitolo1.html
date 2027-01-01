@@ -501,10 +501,273 @@
 })();
 </script>
 
-      <section class="card">
-        <h2>Diario di bordo</h2>
-        <div class="placeholder">Spazio riservato alle domande guida per il confronto in classe.</div>
-      </section>
+      <section class="card" id="diario-di-bordo">
+  <h2>Diario di bordo – Capitolo 1</h2>
+
+  <div class="alert-save">
+    <strong>Attenzione – Salva il tuo lavoro!</strong>
+    Questo sito non ha memoria e non salva i dati inseriti. Prima di chiudere o cambiare pagina,
+    clicca su <strong>"Scarica Diario di Bordo (PDF)"</strong> in fondo al modulo e carica subito
+    il file nella tua cartella di <strong>Google Drive</strong>. Se chiudi la scheda senza scaricarlo,
+    perderai tutto ciò che hai scritto.
+  </div>
+
+  <form id="diario-form" class="diario-form">
+    <!-- Intestazione -->
+    <div class="diario-meta-grid">
+      <div class="form-group">
+        <label for="d-nome">Nome e Cognome *</label>
+        <input type="text" id="d-nome" placeholder="Es. Mario Rossi" required>
+      </div>
+      <div class="form-group">
+        <label for="d-classe">Classe *</label>
+        <input type="text" id="d-classe" placeholder="Es. 3B" required>
+      </div>
+      <div class="form-group">
+        <label for="d-data">Data *</label>
+        <input type="date" id="d-data" required>
+      </div>
+    </div>
+
+    <!-- Sezione A -->
+    <fieldset class="diario-fieldset">
+      <legend>Sezione A – Dal corso Elements of AI</legend>
+
+      <div class="form-group">
+        <label for="d-q1">1. Spiega con parole tue la differenza tra un software tradizionale a regole fisse e un sistema di IA usando i concetti di <em>autonomia</em> e <em>adattività</em>.</label>
+        <textarea id="d-q1" rows="4" placeholder="Scrivi qui la tua risposta..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="d-q2">2. Negli esercizi del Capitolo 1 sul sito, qual è stato l'esempio o il concetto che ti ha messo più in dubbio e perché?</label>
+        <textarea id="d-q2" rows="3" placeholder="Scrivi qui la tua risposta..."></textarea>
+      </div>
+    </fieldset>
+
+    <!-- Sezione B -->
+    <fieldset class="diario-fieldset">
+      <legend>Sezione B – Riflessioni sui Video</legend>
+
+      <div class="form-group">
+        <label for="d-q3">3. Video 1 (Test di Turing, 10 anni dopo): oggi molti programmi sostengono conversazioni quasi indistinguibili da quelle umane. Secondo te questo dimostra che hanno raggiunto l'intelligenza umana o che il Test di Turing non è più sufficiente? Motiva la tua risposta.</label>
+        <textarea id="d-q3" rows="4" placeholder="Scrivi qui la tua riflessione..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="d-q4">4. Video 2 (La Stanza Cinese): se una persona o un computer restituisce risposte corrette seguendo solo un manuale di regole, sta davvero <em>comprendendo</em> ciò che dice? Che differenza c'è tra comportarsi in modo intelligente ed essere coscienti?</label>
+        <textarea id="d-q4" rows="4" placeholder="Scrivi qui la tua riflessione..."></textarea>
+      </div>
+    </fieldset>
+
+    <!-- Sezione C -->
+    <fieldset class="diario-fieldset">
+      <legend>Sezione C – Laboratorio ELIZA "a cuore aperto"</legend>
+
+      <div class="form-group">
+        <label for="d-q5">5. Scrivi la frase con cui sei riuscito a "smascherare" o mettere in difficoltà ELIZA e spiega brevemente quale trucco (regola o frase di ripiego) ha usato il programma per risponderti.</label>
+        <textarea id="d-q5" rows="4" placeholder="Frase usata + spiegazione del trucco osservato nel pannello Dietro le Quinte..."></textarea>
+      </div>
+    </fieldset>
+
+    <!-- Sezione D -->
+    <fieldset class="diario-fieldset">
+      <legend>Sezione D – Ponte verso Genially e Autovalutazione</legend>
+
+      <div class="form-group">
+        <label for="d-q6">6. Idea per il prodotto finale: annota un falso mito sull'IA scoperto in questo capitolo che potresti trasformare in una domanda-trabocchetto per il gioco finale su Genially.</label>
+        <textarea id="d-q6" rows="3" placeholder="Es. Falso mito e possibile domanda per il gioco..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <span class="radio-group-label">7. Quanto ti senti sicuro sui concetti del Capitolo 1?</span>
+        <div class="radio-options">
+          <label class="radio-card">
+            <input type="radio" name="d-autoval" value="1 - Ho ancora diversi dubbi">
+            <span><strong>1</strong> – Ho ancora diversi dubbi</span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="d-autoval" value="2 - Abbastanza chiaro" checked>
+            <span><strong>2</strong> – Abbastanza chiaro</span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="d-autoval" value="3 - Molto chiaro, saprei spiegarlo a un compagno">
+            <span><strong>3</strong> – Molto chiaro, saprei spiegarlo a un compagno</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="d-note">Eventuali dubbi o note per il docente (facoltativo):</label>
+        <textarea id="d-note" rows="2" placeholder="Facoltativo..."></textarea>
+      </div>
+    </fieldset>
+
+    <div class="diario-actions">
+      <button type="submit" class="btn btn-pdf">Scarica Diario di Bordo (PDF) ↓</button>
+    </div>
+  </form>
+</section>
+
+<!-- Libreria jsPDF per generare il PDF direttamente nel browser -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function () {
+  const form = document.getElementById('diario-form');
+  const dateInput = document.getElementById('d-data');
+
+  // Imposta automaticamente la data di oggi
+  if (dateInput && !dateInput.value) {
+    dateInput.value = new Date().toISOString().split('T')[0];
+  }
+
+  // Pulisce caratteri tipografici non supportati dal font standard PDF
+  function cleanText(str) {
+    return (str || '')
+      .replace(/[\u2018\u2019]/g, "'")
+      .replace(/[\u201C\u201D]/g, '"')
+      .replace(/[\u2013\u2014]/g, '-')
+      .trim();
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+      alert('Errore nel caricamento del generatore PDF. Controlla la connessione internet e riprova.');
+      return;
+    }
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+
+    const nome = cleanText(document.getElementById('d-nome').value);
+    const classe = cleanText(document.getElementById('d-classe').value);
+    const dataRaw = document.getElementById('d-data').value;
+    const dataFormatted = dataRaw ? dataRaw.split('-').reverse().join('/') : '';
+    const autovalEl = document.querySelector('input[name="d-autoval"]:checked');
+    const autoval = autovalEl ? cleanText(autovalEl.value) : 'Non indicata';
+
+    const marginX = 18;
+    const maxWidth = 174;
+    const pageBottom = 278;
+    let y = 20;
+
+    function checkPageBreak(neededHeight) {
+      if (y + neededHeight > pageBottom) {
+        doc.addPage();
+        y = 20;
+      }
+    }
+
+    // Intestazione PDF
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(16);
+    doc.setTextColor(29, 78, 216);
+    doc.text('UdA Elements of AI - Diario di Bordo', marginX, y);
+    y += 7;
+
+    doc.setFontSize(11);
+    doc.setTextColor(71, 85, 105);
+    doc.text("Capitolo 1: Che cos'e l'intelligenza artificiale", marginX, y);
+    y += 8;
+
+    // Riquadro dati studente
+    doc.setDrawColor(203, 213, 225);
+    doc.setFillColor(248, 250, 252);
+    doc.roundedRect(marginX, y, maxWidth, 14, 2, 2, 'FD');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    doc.setTextColor(30, 41, 59);
+    doc.text('Studente: ' + nome, marginX + 4, y + 6);
+    doc.text('Classe: ' + classe, marginX + 105, y + 6);
+    doc.text('Data: ' + dataFormatted, marginX + 138, y + 6);
+    y += 22;
+
+    function addSectionTitle(title) {
+      checkPageBreak(14);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(11.5);
+      doc.setTextColor(29, 78, 216);
+      doc.text(cleanText(title), marginX, y);
+      y += 2;
+      doc.setDrawColor(226, 232, 240);
+      doc.line(marginX, y, marginX + maxWidth, y);
+      y += 6;
+    }
+
+    function addQA(question, answer) {
+      const qLines = doc.splitTextToSize(cleanText(question), maxWidth);
+      const ansText = cleanText(answer) || '(Nessuna risposta inserita)';
+      const aLines = doc.splitTextToSize(ansText, maxWidth);
+
+      checkPageBreak((qLines.length * 5) + 12);
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9.5);
+      doc.setTextColor(30, 41, 59);
+      doc.text(qLines, marginX, y);
+      y += qLines.length * 4.8 + 1.5;
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(10);
+      doc.setTextColor(51, 65, 85);
+
+      for (let i = 0; i < aLines.length; i++) {
+        checkPageBreak(6);
+        doc.text(aLines[i], marginX, y);
+        y += 5;
+      }
+      y += 5;
+    }
+
+    // Contenuti
+    addSectionTitle('Sezione A - Dal corso Elements of AI');
+    addQA(
+      '1. Differenza tra software a regole fisse e IA (autonomia e adattivita):',
+      document.getElementById('d-q1').value
+    );
+    addQA(
+      '2. Esempio o concetto degli esercizi del Capitolo 1 che ha creato piu dubbi:',
+      document.getElementById('d-q2').value
+    );
+
+    addSectionTitle('Sezione B - Riflessioni sui Video');
+    addQA(
+      '3. Video 1 (Test di Turing, 10 anni dopo): il Test di Turing e ancora sufficiente oggi?',
+      document.getElementById('d-q3').value
+    );
+    addQA(
+      '4. Video 2 (La Stanza Cinese): differenza tra comportarsi in modo intelligente e comprendere/essere coscienti:',
+      document.getElementById('d-q4').value
+    );
+
+    addSectionTitle('Sezione C - Laboratorio ELIZA a cuore aperto');
+    addQA(
+      '5. Frase usata per smascherare ELIZA e trucco osservato nel pannello Dietro le Quinte:',
+      document.getElementById('d-q5').value
+    );
+
+    addSectionTitle('Sezione D - Ponte verso Genially e Autovalutazione');
+    addQA(
+      '6. Falso mito sull\'IA da trasformare in domanda-trabocchetto per il gioco su Genially:',
+      document.getElementById('d-q6').value
+    );
+    addQA(
+      '7. Livello di sicurezza sui concetti del Capitolo 1:',
+      autoval
+    );
+
+    const note = cleanText(document.getElementById('d-note').value);
+    if (note) {
+      addQA('Note o dubbi per il docente:', note);
+    }
+
+    // Nome file pulito: Diario_Cap1_Mario_Rossi.pdf
+    const safeName = nome.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '') || 'Studente';
+    doc.save('Diario_Cap1_' + safeName + '.pdf');
+  });
+})();
+</script>
 
       <div class="page-nav">
         <a class="btn btn-outline" href="index.html">← Introduzione</a>
