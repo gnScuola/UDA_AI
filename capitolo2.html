@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Capitolo 1 – Che cos'è l'IA | UdA Elements of AI</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Capitolo 2 – Risolvere problemi | UdA Elements of AI</title>
   <link rel="icon" type="image/jpeg" href="icon.jpeg">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="layout">
@@ -25,35 +25,382 @@
     </aside>
 
     <main class="content">
-      <span class="badge">Modulo 2 • 2 ore</span>
+      <span class="badge">Modulo 2 • 2 ore • Lavoro in gruppi da 3</span>
       <h1>Capitolo 2: Risoluzione dei problemi di IA</h1>
-<p class="lead">Algoritmi di ricerca, pianificazione e teoria dei giochi per risolvere problemi complessi.</p>
+      <p class="lead">Algoritmi di ricerca, pianificazione e teoria dei giochi per risolvere problemi complessi.</p>
+
+      <!-- 1. Regole di squadra e accesso al sito -->
       <section class="card">
-        <h2>Accesso al capitolo sul sito</h2>
-        <p>Apri il capitolo in italiano sulla piattaforma ufficiale per leggere le sezioni e completare gli esercizi.</p>
+        <h2>Prima di iniziare: regole della squadra (gruppi da 3)</h2>
+        <p>
+          Il Capitolo 2 è una sfida di logica molto divertente, ma fare tutti i passaggi <em>a mente</em>
+          porta facilmente a sbagliare. Per questo lavorerete in <strong>gruppi da 3 formati dal docente</strong>,
+          dividendovi questi tre ruoli precisi (che ruoteranno tra l'Ora 1 e l'Ora 2):
+        </p>
+
+        <div class="roles-grid">
+          <div class="role-card">
+            <span class="role-tag">Ruolo 1</span>
+            <h3>Il Cartografo</h3>
+            <p>Tiene <strong>carta e matita</strong> e disegna gli schemi degli stati e gli alberi delle mosse. <em>Vietato fare i conti solo a mente!</em></p>
+          </div>
+          <div class="role-card">
+            <span class="role-tag">Ruolo 2</span>
+            <h3>Il Lettore / Stratega</h3>
+            <p>Legge le consegne su <em>Elements of AI</em>, controlla che non manchino mosse valide e apre gli indizi "paracadute" solo se il gruppo si blocca.</p>
+          </div>
+          <div class="role-card">
+            <span class="role-tag">Ruolo 3</span>
+            <h3>Il Controllore</h3>
+            <p>Cerca possibili errori nel ragionamento degli altri due e, solo quando tutti e 3 siete d'accordo, dà il via libera per cliccare <em>Invia</em>.</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <strong>Consiglio di metodo:</strong> prima di aprire gli esercizi su <em>Elements of AI</em>,
+          leggi le due missioni qui sotto e fai 2 minuti di riscaldamento con l'<strong>Allenatore di Minimax</strong>
+          in fondo alla pagina. Ricorda che su <em>Elements of AI</em> ognuno invia la risposta sul proprio profilo.
+        </div>
+
         <a class="btn" href="https://course.elementsofai.com/it/2/" target="_blank" rel="noopener noreferrer">
           Apri Capitolo 2 su Elements of AI ↗
         </a>
       </section>
 
+      <!-- 2. Concetti chiave e materiali di studio -->
       <section class="card">
-        <h2>Concetti chiave e materiali di studio</h2>
-        <div class="placeholder">Spazio riservato ai contenuti e alle sintesi del Capitolo 2.</div>
+        <h2>Concetti chiave e materiali di studio (2 Missioni)</h2>
+        <p>
+          Come fa un navigatore GPS a trovare il percorso più veloce tra migliaia di strade, o un computer
+          a battere un essere umano a scacchi senza avere "intuizione"? Il <strong>Capitolo 2</strong> spiega
+          che, per risolvere un problema, l'IA deve prima tradurlo in un modello matematico ordinato.
+          Per affrontarlo senza fretta, dividete le 2 ore in <strong>due missioni</strong>:
+        </p>
+
+        <div class="mission-box">
+          <h3>Missione 1 (Ora 1) – Labirinti e Spazio degli Stati (Sezioni I e II)</h3>
+          <p>
+            Nella prima parte del capitolo imparerai a rappresentare un problema come una mappa di punti collegati:
+          </p>
+          <ul>
+            <li><strong>Stato:</strong> è una "fotografia" precisa della situazione in un certo istante (es. su quale riva del fiume si trovano il lupo, la capra e il cavolo).</li>
+            <li><strong>Transizione:</strong> è una singola mossa valida che ti permette di passare da uno stato a un altro.</li>
+            <li><strong>Spazio degli stati:</strong> è l'insieme di <em>tutte</em> le situazioni possibili e dei collegamenti tra loro. Risolvere il problema significa trovare un percorso dallo <strong>stato iniziale</strong> allo <strong>stato obiettivo</strong> evitando i vicoli ciechi.</li>
+            <li><strong>Costi e ricerca:</strong> nei problemi reali (come una mappa stradale) non basta arrivare a destinazione, ma bisogna scegliere il percorso con il <em>costo</em> minore (meno chilometri o meno minuti).</li>
+          </ul>
+        </div>
+
+        <div class="mission-box">
+          <h3>Missione 2 (Ora 2) – Alberi di gioco e Algoritmo Minimax (Sezione III)</h3>
+          <p>
+            Quando c'è un <strong>avversario</strong> che vuole farti perdere (come nel Tris o negli Scacchi),
+            non basta cercare un percorso: bisogna prevedere le sue contromosse. L'IA costruisce un
+            <strong>albero di gioco</strong> con tutte le partite possibili e usa l'<strong>algoritmo Minimax</strong>:
+          </p>
+          <ul>
+            <li><strong>Giocatore MAX (noi):</strong> vuole ottenere il punteggio più <strong>ALTO</strong> possibile (es. <code>+1</code> vittoria).</li>
+            <li><strong>Giocatore MIN (l'avversario):</strong> vuole costringerci al punteggio più <strong>BASSO</strong> possibile (es. <code>-1</code> sconfitta).</li>
+            <li><strong>La regola d'oro di Minimax:</strong> l'albero non si risolve mai dall'alto verso il basso, ma <strong>sempre dal basso verso l'alto</strong>, partendo dai risultati finali (le foglie) e risalendo un piano alla volta.</li>
+            <li><strong>Limiti computazionali ed euristiche:</strong> nei giochi complessi come gli scacchi l'albero completo ha più combinazioni degli atomi nell'universo! Per questo il computer si ferma a una certa profondità e usa una <strong>funzione euristica</strong> (una stima intelligente di chi sta vincendo) e la potatura <em>Alpha-Beta</em> per ignorare i rami inutili.</li>
+          </ul>
+        </div>
+
+        <h3>Gli esercizi previsti sulla piattaforma (Capitolo 2)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sezione</th>
+                <th>Argomento</th>
+                <th>Cosa vi viene chiesto di fare in gruppo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Sezione I</strong><br>Ricerca e risoluzione di problemi</td>
+                <td>Attraversamento del fiume &amp; Torri di Hanoi</td>
+                <td>Individuare tutte le transizioni valide in uno spazio degli stati e contare o tracciare le mosse corrette per arrivare allo stato finale.</td>
+              </tr>
+              <tr>
+                <td><strong>Sezione II</strong><br>Risoluzione di problemi con l'IA</td>
+                <td>Percorsi e ricerca su grafo</td>
+                <td>Esplorare un diagramma di stati per trovare il percorso più breve (o capire perché alcune strategie esplorano più nodi di altre).</td>
+              </tr>
+              <tr>
+                <td><strong>Sezione III</strong><br>Ricerca e giochi</td>
+                <td>Albero del Tris &amp; Algoritmo Minimax</td>
+                <td>Completare i valori dei nodi di un albero di gioco applicando Minimax (dal basso verso l'alto) e riflettere sui limiti nei giochi complessi.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
+      <!-- 3. Attività interattiva: Allenatore visuale Minimax -->
       <section class="card">
-        <h2>Approfondimenti (siti e video)</h2>
-        <div class="placeholder">Spazio riservato a link esterni, articoli e video selezionati.</div>
+        <h2>Attività interattiva: Allenatore visuale di Minimax</h2>
+        <p>
+          Prima di affrontare l'esercizio di Minimax su <em>Elements of AI</em>, allenatevi qui senza paura di sbagliare!
+          Partite <strong>dal basso verso l'alto</strong>: prima scegliete i due valori al <strong>Piano MIN</strong>
+          (l'avversario sceglie sempre il numero più <em>piccolo</em>), poi sbloccate il <strong>Piano MAX</strong>
+          in cima (voi scegliete il numero più <em>grande</em>).
+        </p>
+
+        <div class="minimax-bar">
+          <div class="minimax-score">Alberi risolti: <strong id="mm-solved">0</strong></div>
+          <button type="button" id="mm-new-btn" class="eliza-reset-btn">Genera nuovo albero</button>
+        </div>
+
+        <div id="mm-feedback" class="info-box mm-feedback">
+          <strong>Passo 1:</strong> inizia dal <strong>Piano 2 (MIN)</strong>. Clicca il numero più basso in ciascuno dei due rami.
+        </div>
+
+        <div class="mm-tree">
+          <!-- Livello 0: MAX -->
+          <div class="mm-level">
+            <div class="mm-level-label mm-label-max">Piano 3 • MAX (sceglie il più ALTO ▲)</div>
+            <div class="mm-nodes-row">
+              <div class="mm-node mm-node-max" id="node-root">
+                <div class="mm-node-title">Radice (MAX)</div>
+                <div class="mm-node-body" id="root-body">
+                  <span class="mm-locked">Completa prima i due nodi MIN qui sotto</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-connector-top">▲ risale verso MAX ▲</div>
+
+          <!-- Livello 1: MIN -->
+          <div class="mm-level">
+            <div class="mm-level-label mm-label-min">Piano 2 • MIN (sceglie il più BASSO ▼)</div>
+            <div class="mm-branches">
+              <!-- Ramo Sinistro -->
+              <div class="mm-branch">
+                <div class="mm-node mm-node-min" id="node-m1">
+                  <div class="mm-node-title">Ramo Sinistro (MIN)</div>
+                  <div class="mm-node-body" id="m1-body"></div>
+                </div>
+                <div class="mm-connector-sub">▲ scegli tra le due foglie ▲</div>
+                <div class="mm-leaves">
+                  <div class="mm-leaf" id="leaf-0">0</div>
+                  <div class="mm-leaf" id="leaf-1">0</div>
+                </div>
+              </div>
+
+              <!-- Ramo Destro -->
+              <div class="mm-branch">
+                <div class="mm-node mm-node-min" id="node-m2">
+                  <div class="mm-node-title">Ramo Destro (MIN)</div>
+                  <div class="mm-node-body" id="m2-body"></div>
+                </div>
+                <div class="mm-connector-sub">▲ scegli tra le due foglie ▲</div>
+                <div class="mm-leaves">
+                  <div class="mm-leaf" id="leaf-2">0</div>
+                  <div class="mm-leaf" id="leaf-3">0</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
+      <!-- 4. Paracadute di indizi -->
       <section class="card">
-        <h2>Attività interattiva</h2>
-        <div class="placeholder">Spazio riservato all'attività interattiva del Capitolo 2.</div>
+        <h2>Paracadute di indizi (apri solo se vi bloccate!)</h2>
+        <p>
+          Se il gruppo rimane fermo per più di 3 minuti su un esercizio di <em>Elements of AI</em>,
+          il <strong>Lettore</strong> può aprire il suggerimento corrispondente. Non troverete la soluzione
+          pronta, ma il metodo per sbloccarvi.
+        </p>
+
+        <details class="eliza-rules-details">
+          <summary>Indizio 1 – Problemi di attraversamento del fiume e spazi degli stati</summary>
+          <p>
+            Il Cartografo deve scrivere su carta lo stato usando solo le iniziali (es. <code>L C V | _</code> per
+            indicare cosa è a sinistra e cosa è a destra del fiume). Ricordate che in una singola mossa il traghettatore
+            può anche <strong>tornare indietro da solo</strong> o riportare indietro qualcosa che aveva già trasportato!
+          </p>
+        </details>
+
+        <details class="eliza-rules-details">
+          <summary>Indizio 2 – Torri di Hanoi</summary>
+          <p>
+            Le regole sono due: si muove <strong>un solo disco alla volta</strong> e un disco più grande non può
+            mai stare sopra uno più piccolo. Per capire lo stato successivo, chiedetevi sempre: <em>"Quali dischi
+            sono in cima alle pile in questo momento?"</em> Solo quelli possono muoversi.
+          </p>
+        </details>
+
+        <details class="eliza-rules-details">
+          <summary>Indizio 3 – Albero di gioco e Minimax (Sezione III)</summary>
+          <p>
+            Non guardate la cima dell'albero! Mettete una mano sui piani superiori e risolvete solo il penultimo piano:
+            controllate bene se il simbolo accanto al piano dice che tocca a <strong>MAX</strong> (triangolo in su ▲ = scegli il numero più grande)
+            o a <strong>MIN</strong> (triangolo in giù ▼ = scegli il numero più piccolo). Attenzione ai numeri negativi:
+            tra <code>-1</code> e <code>0</code>, il numero più piccolo è <code>-1</code>!
+          </p>
+        </details>
       </section>
 
+      <!-- 5. Approfondimenti -->
       <section class="card">
-        <h2>Diario di bordo</h2>
-        <div class="placeholder">Spazio riservato alle domande guida per il confronto in classe.</div>
+        <h2>Approfondimenti: dai giochi da tavolo al mondo reale</h2>
+        <p>
+          Perché gli scienziati dell'IA hanno passato decenni a insegnare ai computer a giocare a scacchi o a Go?
+          Perché i giochi da tavolo sono "palestre perfette" con regole chiare per testare gli algoritmi di ricerca:
+        </p>
+
+        <div class="grid-2">
+          <div class="theme-card">
+            <h3>1997 – Deep Blue batte Garry Kasparov</h3>
+            <p>
+              Il supercomputer IBM <strong>Deep Blue</strong> sconfisse il campione del mondo di scacchi usando
+              proprio varianti avanzate di <strong>Minimax</strong> e potatura <em>Alpha-Beta</em>, arrivando a
+              valutare fino a <strong>200 milioni di posizioni al secondo</strong>. Non "pensava" come un umano:
+              sfruttava una forza bruta di calcolo guidata da funzioni euristiche scritte da grandi maestri umani.
+            </p>
+          </div>
+          <div class="theme-card">
+            <h3>2016 – AlphaGo e i limiti della ricerca pura</h3>
+            <p>
+              Nel gioco orientale del <strong>Go</strong> ci sono così tante mosse possibili che nemmeno un supercomputer
+              può calcolare tutto l'albero con Minimax. Per battere il campione Lee Sedol nel 2016, <strong>AlphaGo</strong>
+              ha dovuto combinare gli algoritmi di ricerca con le <strong>reti neurali</strong> e l'apprendimento dai dati
+              (gli argomenti che scoprirete nei Capitoli 4 e 5!).
+            </p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <strong>Domanda di Educazione Civica:</strong> un algoritmo di ricerca come quelli del Capitolo 2 è bravissimo
+          quando le regole sono fisse e l'obiettivo è un numero (es. vincere a scacchi o trovare la strada più corta).
+          Ma cosa succede quando proviamo ad applicare la stessa logica a problemi sociali o umani — come decidere chi
+          merita un prestito o una priorità medica — dove non esiste un punteggio oggettivo unico?
+        </div>
+      </section>
+
+      <!-- 6. Diario di Bordo PDF -->
+      <section class="card" id="diario-di-bordo">
+        <h2>Diario di bordo – Capitolo 2</h2>
+
+        <div class="alert-save">
+          <strong>Attenzione – Salva il tuo lavoro!</strong>
+          Questo sito non ha memoria e non salva i dati inseriti. Prima di chiudere o cambiare pagina,
+          clicca su <strong>"Scarica Diario di Bordo (PDF)"</strong> in fondo al modulo e carica subito
+          il file nella tua cartella di <strong>Google Drive</strong>. Se chiudi la scheda senza scaricarlo,
+          perderai tutto ciò che hai scritto.
+        </div>
+
+        <form id="diario-form" class="diario-form">
+          <!-- Intestazione -->
+          <div class="diario-meta-grid">
+            <div class="form-group">
+              <label for="d-nome">Nome e Cognome *</label>
+              <input type="text" id="d-nome" placeholder="Es. Mario Rossi" required>
+            </div>
+            <div class="form-group">
+              <label for="d-classe">Classe *</label>
+              <input type="text" id="d-classe" placeholder="Es. 3B" required>
+            </div>
+            <div class="form-group">
+              <label for="d-data">Data *</label>
+              <input type="date" id="d-data" required>
+            </div>
+          </div>
+
+          <div class="diario-meta-grid">
+            <div class="form-group">
+              <label for="d-compagni">Compagni del tuo gruppo (3 persone)</label>
+              <input type="text" id="d-compagni" placeholder="Es. Luca Bianchi, Sara Verdi">
+            </div>
+            <div class="form-group">
+              <label for="d-ruolo1">Ruolo nell'Ora 1</label>
+              <input type="text" id="d-ruolo1" placeholder="Cartografo / Lettore / Controllore">
+            </div>
+            <div class="form-group">
+              <label for="d-ruolo2">Ruolo nell'Ora 2</label>
+              <input type="text" id="d-ruolo2" placeholder="Cartografo / Lettore / Controllore">
+            </div>
+          </div>
+
+          <!-- Sezione A -->
+          <fieldset class="diario-fieldset">
+            <legend>Sezione A – Missione 1: Spazio degli stati</legend>
+
+            <div class="form-group">
+              <label for="d-q1">1. Spiega con parole tue (facendo un esempio pratico) cosa sono uno <em>stato</em>, una <em>transizione</em> e lo <em>spazio degli stati</em>.</label>
+              <textarea id="d-q1" rows="3" placeholder="Scrivi qui la tua risposta..."></textarea>
+            </div>
+          </fieldset>
+
+          <!-- Sezione B -->
+          <fieldset class="diario-fieldset">
+            <legend>Sezione B – Missione 2: Giochi e Minimax</legend>
+
+            <div class="form-group">
+              <label for="d-q2">2. Nell'algoritmo Minimax, perché si risolve l'albero dal basso verso l'alto e qual è la differenza tra un nodo MAX e un nodo MIN?</label>
+              <textarea id="d-q2" rows="3" placeholder="Scrivi qui la tua spiegazione..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="d-q3">3. Perché nei giochi complessi come gli scacchi o il Go l'IA non può calcolare l'intero albero di gioco fino alla fine? Quale soluzione usa?</label>
+              <textarea id="d-q3" rows="3" placeholder="Ricorda i concetti di profondità di ricerca ed euristica..."></textarea>
+            </div>
+          </fieldset>
+
+          <!-- Sezione C -->
+          <fieldset class="diario-fieldset">
+            <legend>Sezione C – Lavoro di gruppo e Riflessione civica</legend>
+
+            <div class="form-group">
+              <label for="d-q4">4. Qual è stato l'esercizio più difficile del Capitolo 2 e come siete riusciti a sbloccarlo lavorando in gruppo (su carta e con l'Allenatore di Minimax)?</label>
+              <textarea id="d-q4" rows="3" placeholder="Racconta brevemente la strategia del vostro gruppo..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="d-q5">5. Riflessione civica: secondo te, quali rischi ci sono se proviamo a trasformare un problema umano complesso (come valutare una persona) in un semplice "punteggio" da massimizzare con un algoritmo?</label>
+              <textarea id="d-q5" rows="3" placeholder="Scrivi qui la tua riflessione..."></textarea>
+            </div>
+          </fieldset>
+
+          <!-- Sezione D -->
+          <fieldset class="diario-fieldset">
+            <legend>Sezione D – Ponte verso Genially e Autovalutazione</legend>
+
+            <div class="form-group">
+              <label for="d-q6">6. Idea per il gioco su Genially: la struttura ad "albero di decisioni" che hai visto oggi è identica a quella di una storia a bivi! Annota una possibile scelta/bivio che potresti inserire nel vostro gioco finale.</label>
+              <textarea id="d-q6" rows="3" placeholder="Es. Se il giocatore sceglie X, succede Y..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <span class="radio-group-label">7. Quanto ti senti sicuro sui concetti del Capitolo 2?</span>
+              <div class="radio-options">
+                <label class="radio-card">
+                  <input type="radio" name="d-autoval" value="1 - Ho ancora diversi dubbi">
+                  <span><strong>1</strong> – Ho ancora diversi dubbi</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="d-autoval" value="2 - Abbastanza chiaro" checked>
+                  <span><strong>2</strong> – Abbastanza chiaro</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="d-autoval" value="3 - Molto chiaro, saprei spiegarlo a un compagno">
+                  <span><strong>3</strong> – Molto chiaro, saprei spiegarlo a un compagno</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="d-note">Eventuali dubbi o note per il docente (facoltativo):</label>
+              <textarea id="d-note" rows="2" placeholder="Facoltativo..."></textarea>
+            </div>
+          </fieldset>
+
+          <div class="diario-actions">
+            <button type="submit" class="btn btn-pdf">Scarica Diario di Bordo (PDF) ↓</button>
+          </div>
+        </form>
       </section>
 
       <div class="page-nav">
@@ -64,5 +411,347 @@
       <footer>UdA di Educazione Civica – Percorso basato su Elements of AI.</footer>
     </main>
   </div>
+
+  <!-- Script 1: Allenatore visuale Minimax -->
+  <script>
+  (function () {
+    const feedbackEl = document.getElementById('mm-feedback');
+    const solvedEl = document.getElementById('mm-solved');
+    const newBtn = document.getElementById('mm-new-btn');
+    const m1Body = document.getElementById('m1-body');
+    const m2Body = document.getElementById('m2-body');
+    const rootBody = document.getElementById('root-body');
+    const nodeM1 = document.getElementById('node-m1');
+    const nodeM2 = document.getElementById('node-m2');
+    const nodeRoot = document.getElementById('node-root');
+
+    let leaves = [];
+    let m1Solved = null;
+    let m2Solved = null;
+    let rootSolved = false;
+    let solvedCount = 0;
+
+    function randomDistinctPair() {
+      const a = Math.floor(Math.random() * 19) - 9; // da -9 a +9
+      let b = a;
+      while (b === a) {
+        b = Math.floor(Math.random() * 19) - 9;
+      }
+      return [a, b];
+    }
+
+    function setFeedback(html, stateClass) {
+      feedbackEl.className = 'info-box mm-feedback ' + (stateClass || '');
+      feedbackEl.innerHTML = html;
+    }
+
+    function createChoiceButtons(container, options, correctVal, onCorrect, onWrong) {
+      container.innerHTML = '';
+      const wrap = document.createElement('div');
+      wrap.className = 'mm-choice-wrap';
+
+      options.forEach(function (val) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mm-choice-btn';
+        btn.textContent = val > 0 ? '+' + val : String(val);
+        btn.addEventListener('click', function () {
+          if (val === correctVal) {
+            onCorrect(val);
+          } else {
+            btn.classList.add('mm-wrong');
+            setTimeout(function () { btn.classList.remove('mm-wrong'); }, 500);
+            onWrong(val, correctVal);
+          }
+        });
+        wrap.appendChild(btn);
+      });
+
+      container.appendChild(wrap);
+    }
+
+    function formatNum(n) {
+      return n > 0 ? '+' + n : String(n);
+    }
+
+    function checkUnlockRoot() {
+      if (m1Solved !== null && m2Solved !== null) {
+        const correctRoot = Math.max(m1Solved, m2Solved);
+        setFeedback(
+          '<strong>Passo 2:</strong> bravissimi! Ora salite al <strong>Piano 3 (MAX)</strong>. Scegliete il numero più <strong>ALTO</strong> tra ' +
+          formatNum(m1Solved) + ' e ' + formatNum(m2Solved) + '.',
+          'mm-fb-info'
+        );
+
+        const opts = m1Solved === m2Solved ? [m1Solved] : [m1Solved, m2Solved];
+        createChoiceButtons(
+          rootBody,
+          opts,
+          correctRoot,
+          function (val) {
+            rootSolved = true;
+            solvedCount++;
+            solvedEl.textContent = String(solvedCount);
+            nodeRoot.classList.add('mm-done');
+            rootBody.innerHTML = '<span class="mm-result">' + formatNum(val) + '</span>';
+            setFeedback(
+              '<strong>Albero completato!</strong> MAX sceglie <strong>' + formatNum(val) +
+              '</strong> perché è il punteggio più alto garantito anche se l\'avversario (MIN) gioca nel modo migliore per lui. Clicca su <em>Genera nuovo albero</em> per riprovare!',
+              'mm-fb-ok'
+            );
+          },
+          function (picked, correct) {
+            setFeedback(
+              '<strong>Quasi!</strong> Al Piano 3 tocca a <strong>MAX</strong> (tu), che vuole il numero più <strong>ALTO</strong>. Tra ' +
+              formatNum(m1Solved) + ' e ' + formatNum(m2Solved) + ', ' + formatNum(picked) + ' è il più basso. Riprova!',
+              'mm-fb-warn'
+            );
+          }
+        );
+      }
+    }
+
+    function initTree() {
+      const p1 = randomDistinctPair();
+      let p2 = randomDistinctPair();
+      // Evita che i due minimi siano uguali così il passo finale MAX ha sempre due scelte diverse
+      while (Math.min(p1[0], p1[1]) === Math.min(p2[0], p2[1])) {
+        p2 = randomDistinctPair();
+      }
+      leaves = [p1[0], p1[1], p2[0], p2[1]];
+      m1Solved = null;
+      m2Solved = null;
+      rootSolved = false;
+
+      nodeM1.classList.remove('mm-done');
+      nodeM2.classList.remove('mm-done');
+      nodeRoot.classList.remove('mm-done');
+      rootBody.innerHTML = '<span class="mm-locked">Completa prima i due nodi MIN qui sotto</span>';
+
+      for (let i = 0; i < 4; i++) {
+        document.getElementById('leaf-' + i).textContent = formatNum(leaves[i]);
+      }
+
+      const min1 = Math.min(leaves[0], leaves[1]);
+      const min2 = Math.min(leaves[2], leaves[3]);
+
+      createChoiceButtons(
+        m1Body,
+        [leaves[0], leaves[1]],
+        min1,
+        function (val) {
+          m1Solved = val;
+          nodeM1.classList.add('mm-done');
+          m1Body.innerHTML = '<span class="mm-result">' + formatNum(val) + '</span>';
+          setFeedback(
+            '<strong>Esatto!</strong> Nel ramo sinistro tocca a <strong>MIN</strong>, che sceglie il numero più basso: <strong>' + formatNum(val) + '</strong>.',
+            'mm-fb-ok'
+          );
+          checkUnlockRoot();
+        },
+        function (picked) {
+          setFeedback(
+            '<strong>Attenzione!</strong> Qui tocca a <strong>MIN</strong> (l\'avversario), che sceglie sempre il numero più <strong>BASSO</strong>. ' +
+            formatNum(picked) + ' è il più alto: riprova!',
+            'mm-fb-warn'
+          );
+        }
+      );
+
+      createChoiceButtons(
+        m2Body,
+        [leaves[2], leaves[3]],
+        min2,
+        function (val) {
+          m2Solved = val;
+          nodeM2.classList.add('mm-done');
+          m2Body.innerHTML = '<span class="mm-result">' + formatNum(val) + '</span>';
+          setFeedback(
+            '<strong>Esatto!</strong> Nel ramo destro tocca a <strong>MIN</strong>, che sceglie il numero più basso: <strong>' + formatNum(val) + '</strong>.',
+            'mm-fb-ok'
+          );
+          checkUnlockRoot();
+        },
+        function (picked) {
+          setFeedback(
+            '<strong>Attenzione!</strong> Qui tocca a <strong>MIN</strong> (l\'avversario), che sceglie sempre il numero più <strong>BASSO</strong>. ' +
+            formatNum(picked) + ' è il più alto: riprova!',
+            'mm-fb-warn'
+          );
+        }
+      );
+
+      setFeedback(
+        '<strong>Passo 1:</strong> inizia dal <strong>Piano 2 (MIN)</strong>. Clicca il numero più basso in ciascuno dei due rami.',
+        ''
+      );
+    }
+
+    newBtn.addEventListener('click', initTree);
+    initTree();
+  })();
+  </script>
+
+  <!-- Script 2: Diario di Bordo PDF (jsPDF) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+  (function () {
+    const form = document.getElementById('diario-form');
+    const dateInput = document.getElementById('d-data');
+
+    if (dateInput && !dateInput.value) {
+      dateInput.value = new Date().toISOString().split('T')[0];
+    }
+
+    function cleanText(str) {
+      return (str || '')
+        .replace(/[\u2018\u2019]/g, "'")
+        .replace(/[\u201C\u201D]/g, '"')
+        .replace(/[\u2013\u2014]/g, '-')
+        .trim();
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        alert('Errore nel caricamento del generatore PDF. Controlla la connessione internet e riprova.');
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+
+      const nome = cleanText(document.getElementById('d-nome').value);
+      const classe = cleanText(document.getElementById('d-classe').value);
+      const dataRaw = document.getElementById('d-data').value;
+      const dataFormatted = dataRaw ? dataRaw.split('-').reverse().join('/') : '';
+      const compagni = cleanText(document.getElementById('d-compagni').value) || 'Non indicati';
+      const ruolo1 = cleanText(document.getElementById('d-ruolo1').value) || '-';
+      const ruolo2 = cleanText(document.getElementById('d-ruolo2').value) || '-';
+      const autovalEl = document.querySelector('input[name="d-autoval"]:checked');
+      const autoval = autovalEl ? cleanText(autovalEl.value) : 'Non indicata';
+
+      const marginX = 18;
+      const maxWidth = 174;
+      const pageBottom = 278;
+      let y = 20;
+
+      function checkPageBreak(neededHeight) {
+        if (y + neededHeight > pageBottom) {
+          doc.addPage();
+          y = 20;
+        }
+      }
+
+      // Intestazione
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(16);
+      doc.setTextColor(29, 78, 216);
+      doc.text('UdA Elements of AI - Diario di Bordo', marginX, y);
+      y += 7;
+
+      doc.setFontSize(11);
+      doc.setTextColor(71, 85, 105);
+      doc.text('Capitolo 2: Risoluzione dei problemi di IA', marginX, y);
+      y += 8;
+
+      // Riquadro dati studente e gruppo
+      doc.setDrawColor(203, 213, 225);
+      doc.setFillColor(248, 250, 252);
+      doc.roundedRect(marginX, y, maxWidth, 21, 2, 2, 'FD');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9.5);
+      doc.setTextColor(30, 41, 59);
+      doc.text('Studente: ' + nome, marginX + 4, y + 6);
+      doc.text('Classe: ' + classe, marginX + 105, y + 6);
+      doc.text('Data: ' + dataFormatted, marginX + 138, y + 6);
+      doc.setFont('helvetica', 'normal');
+      doc.text('Gruppo: ' + compagni + '  |  Ruoli: Ora 1 (' + ruolo1 + '), Ora 2 (' + ruolo2 + ')', marginX + 4, y + 14);
+      y += 28;
+
+      function addSectionTitle(title) {
+        checkPageBreak(14);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(11.5);
+        doc.setTextColor(29, 78, 216);
+        doc.text(cleanText(title), marginX, y);
+        y += 2;
+        doc.setDrawColor(226, 232, 240);
+        doc.line(marginX, y, marginX + maxWidth, y);
+        y += 6;
+      }
+
+      function addQA(question, answer) {
+        const qLines = doc.splitTextToSize(cleanText(question), maxWidth);
+        const ansText = cleanText(answer) || '(Nessuna risposta inserita)';
+        const aLines = doc.splitTextToSize(ansText, maxWidth);
+
+        checkPageBreak((qLines.length * 5) + 12);
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9.5);
+        doc.setTextColor(30, 41, 59);
+        doc.text(qLines, marginX, y);
+        y += qLines.length * 4.8 + 1.5;
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10);
+        doc.setTextColor(51, 65, 85);
+
+        for (let i = 0; i < aLines.length; i++) {
+          checkPageBreak(6);
+          doc.text(aLines[i], marginX, y);
+          y += 5;
+        }
+        y += 5;
+      }
+
+      addSectionTitle('Sezione A - Missione 1: Spazio degli stati');
+      addQA(
+        '1. Spiegazione ed esempio di stato, transizione e spazio degli stati:',
+        document.getElementById('d-q1').value
+      );
+
+      addSectionTitle('Sezione B - Missione 2: Giochi e Minimax');
+      addQA(
+        '2. Algoritmo Minimax (dal basso verso l\'alto, differenza tra MAX e MIN):',
+        document.getElementById('d-q2').value
+      );
+      addQA(
+        '3. Limiti computazionali nei giochi complessi (scacchi/Go) e ruolo delle euristiche:',
+        document.getElementById('d-q3').value
+      );
+
+      addSectionTitle('Sezione C - Lavoro di gruppo e Riflessione civica');
+      addQA(
+        '4. Esercizio piu difficile e strategia usata dal gruppo per sbloccarlo:',
+        document.getElementById('d-q4').value
+      );
+      addQA(
+        '5. Riflessione civica: rischi nel ridurre problemi umani complessi a un punteggio algoritmico:',
+        document.getElementById('d-q5').value
+      );
+
+      addSectionTitle('Sezione D - Ponte verso Genially e Autovalutazione');
+      addQA(
+        '6. Idea di scelta/bivio narrativo per il gioco su Genially:',
+        document.getElementById('d-q6').value
+      );
+      addQA(
+        '7. Livello di sicurezza sui concetti del Capitolo 2:',
+        autoval
+      );
+
+      const note = cleanText(document.getElementById('d-note').value);
+      if (note) {
+        addQA('Note o dubbi per il docente:', note);
+      }
+
+      const safeName = nome.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '') || 'Studente';
+      doc.save('Diario_Cap2_' + safeName + '.pdf');
+    });
+  })();
+  </script>
 </body>
 </html>
