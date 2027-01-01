@@ -168,9 +168,338 @@
 </section>
 
       <section class="card">
-        <h2>Attività interattiva</h2>
-        <div class="placeholder">Spazio riservato all'attività interattiva del Capitolo 1 (es. Gioco delle Carte).</div>
-      </section>
+  <h2>Attività interattiva: ELIZA "a cuore aperto"</h2>
+  <p>
+    Nel 1966 l'informatico Joseph Weizenbaum creò <strong>ELIZA</strong>, un programma capace di
+    simulare uno psicoterapeuta usando solo poche regole fisse (<code>SE... ALLORA...</code>),
+    senza alcuna intelligenza artificiale. Scrivi una frase nella chat a sinistra e osserva nel
+    pannello a destra <strong>il trucco esatto</strong> che il computer ha usato per risponderti.
+  </p>
+
+  <div class="eliza-grid">
+    <!-- Colonna sinistra: Chat -->
+    <div class="eliza-chat-box">
+      <div class="eliza-header">
+        <strong>Chat con ELIZA (1966)</strong>
+        <button type="button" id="eliza-reset" class="eliza-reset-btn">Ricomincia</button>
+      </div>
+
+      <div id="eliza-messages" class="eliza-messages" aria-live="polite">
+        <div class="msg msg-bot">
+          Ciao! Sono ELIZA. Raccontami come stai o cosa ti passa per la testa oggi.
+        </div>
+      </div>
+
+      <div class="eliza-chips">
+        <span>Prova a cliccare:</span>
+        <button type="button" class="chip" data-text="Sono stressato per la scuola">Sono stressato per la scuola</button>
+        <button type="button" class="chip" data-text="Mi sento un po' stanco oggi">Mi sento un po' stanco oggi</button>
+        <button type="button" class="chip" data-text="Mio fratello mi fa arrabbiare">Mio fratello mi fa arrabbiare</button>
+        <button type="button" class="chip" data-text="Penso che tu sia intelligente">Penso che tu sia intelligente</button>
+      </div>
+
+      <form id="eliza-form" class="eliza-form">
+        <input
+          type="text"
+          id="eliza-input"
+          placeholder="Scrivi un messaggio a ELIZA..."
+          autocomplete="off"
+          required
+        >
+        <button type="submit" class="btn">Invia</button>
+      </form>
+    </div>
+
+    <!-- Colonna destra: Dietro le quinte -->
+    <div class="eliza-xray">
+      <div class="eliza-header">
+        <strong>Dietro le Quinte (come ragiona)</strong>
+      </div>
+      <div id="eliza-debug" class="xray-body">
+        <p class="xray-empty">
+          Scrivi un messaggio a sinistra per vedere in tempo reale quale regola fissa si attiva.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <details class="eliza-rules-details">
+    <summary>Apri il "cervello" di ELIZA: vedi tutte le regole e prova a ingannarla</summary>
+    <p>
+      ELIZA controlla la tua frase dall'alto verso il basso. Appena trova una parola chiave, si ferma
+      e restituisce la frase associata. Se non trova nulla, usa una frase generica di ripiego.
+      <strong>Sfida:</strong> prova a scrivere una frase senza senso ma che contenga una delle parole
+      qui sotto (es. <em>"Il frigorifero è andato a scuola"</em>) e guarda cosa succede!
+    </p>
+    <ul>
+      <li><strong>Regola 1 – "mi sento [X]":</strong> copia ciò che hai scritto dopo "mi sento", scambia i pronomi (es. <em>mio → tuo</em>) e lo trasforma in domanda.</li>
+      <li><strong>Regola 2 – "vorrei / voglio [X]":</strong> ricicla il tuo desiderio in una domanda riflessiva.</li>
+      <li><strong>Regola 3 – Scuola:</strong> cerca <code>scuola, verifica, compiti, prof, voto, interrogazione</code>.</li>
+      <li><strong>Regola 4 – Famiglia:</strong> cerca <code>madre, mamma, padre, papà, fratello, sorella, genitori, famiglia</code>.</li>
+      <li><strong>Regola 5 – Emozioni negative:</strong> cerca <code>paura, ansia, stress, triste, arrabbiato/a</code>.</li>
+      <li><strong>Regola 6 – Emozioni positive:</strong> cerca <code>felice, contento/a, bene, entusiasta</code>.</li>
+      <li><strong>Regola 7 – Amici e relazioni:</strong> cerca <code>amico/a, amici, ragazzo/a, compagni</code>.</li>
+      <li><strong>Regola 8 – Domande su ELIZA / IA:</strong> cerca <code>intelligente, umano, pensi, capisci, robot, macchina, ia</code>.</li>
+      <li><strong>Regola 9 – Parole assolute:</strong> cerca <code>sempre, mai, tutti, nessuno</code>.</li>
+      <li><strong>Regola 10 – Saluti:</strong> cerca <code>ciao, salve, buongiorno, buonasera</code>.</li>
+      <li><strong>Regola di ripiego (Fallback):</strong> se nessuna parola corrisponde, pesca a rotazione una frase vaga da psicologo.</li>
+    </ul>
+  </details>
+</section>
+
+<script>
+(function () {
+  const form = document.getElementById('eliza-form');
+  const input = document.getElementById('eliza-input');
+  const messagesEl = document.getElementById('eliza-messages');
+  const debugEl = document.getElementById('eliza-debug');
+  const resetBtn = document.getElementById('eliza-reset');
+  const chips = document.querySelectorAll('.eliza-chips .chip');
+
+  const pronounMap = {
+    mio: 'tuo', mia: 'tua', miei: 'tuoi', mie: 'tue',
+    tuo: 'mio', tua: 'mia', tuoi: 'miei', tue: 'mie',
+    mi: 'ti', ti: 'mi', io: 'tu', tu: 'io',
+    ho: 'hai', sono: 'sei', me: 'te'
+  };
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function reflectPronouns(text) {
+    const cleaned = text.trim().replace(/[.!?]+$/, '');
+    return cleaned.replace(
+      /\b(mio|mia|miei|mie|tuo|tua|tuoi|tue|mi|ti|io|tu|ho|sono|me)\b/gi,
+      function (match) {
+        return pronounMap[match.toLowerCase()] || match;
+      }
+    );
+  }
+
+  const fallbacks = [
+    'Interessante. Puoi spiegarmi meglio cosa intendi?',
+    'Capisco. Continua pure, ti ascolto.',
+    'Cosa ti ha portato a pensare proprio a questo?',
+    'Come ti fa sentire parlarne adesso?'
+  ];
+  let fallbackIndex = 0;
+
+  const rules = [
+    {
+      name: 'Regola 1 – Specchio ("mi sento ...")',
+      pattern: /mi sento\s+(.+)/i,
+      explain: 'ELIZA non capisce la tua emozione: ha copiato le parole dopo "mi sento" e ha scambiato i pronomi (es. mio → tuo) per sembrare empatica.',
+      respond: function (m) {
+        const reflected = reflectPronouns(m[1]);
+        return {
+          reply: 'Perché dici di sentirti ' + reflected + '?',
+          keyword: 'mi sento',
+          transform: '"' + m[1].trim() + '" → "' + reflected + '"'
+        };
+      }
+    },
+    {
+      name: 'Regola 2 – Desideri ("vorrei / voglio ...")',
+      pattern: /(?:vorrei|voglio)\s+(.+)/i,
+      explain: 'ELIZA ha preso la seconda parte della tua frase e l\'ha incollata in una domanda prestampata.',
+      respond: function (m) {
+        const reflected = reflectPronouns(m[1]);
+        return {
+          reply: 'Cosa cambierebbe per te se riuscissi ad ottenere ' + reflected + '?',
+          keyword: m[0].split(/\s+/)[0],
+          transform: '"' + m[1].trim() + '" → "' + reflected + '"'
+        };
+      }
+    },
+    {
+      name: 'Regola 3 – Parola chiave: Scuola',
+      pattern: /\b(scuola|verifica|verifiche|compiti|prof|professore|professoressa|voto|voti|interrogazione)\b/i,
+      explain: 'ELIZA non sa cos\'è una scuola né una verifica: ha solo riconosciuto una parola della sua lista e ha risposto con una frase pronta.',
+      respond: function (m) {
+        return {
+          reply: 'La scuola sembra occupare molto i tuoi pensieri. Cosa ti preoccupa di più?',
+          keyword: m[1],
+          transform: 'Nessuna rielaborazione: risposta fissa dal manuale.'
+        };
+      }
+    },
+    {
+      name: 'Regola 4 – Parola chiave: Famiglia',
+      pattern: /\b(madre|mamma|padre|papà|papa|fratello|sorella|genitori|famiglia)\b/i,
+      explain: 'È uno dei trucchi più famosi della vera ELIZA del 1966: nominare un parente attiva sempre una domanda generica sulla famiglia.',
+      respond: function (m) {
+        return {
+          reply: 'Parlami ancora della tua famiglia. Come ti fa sentire questa situazione?',
+          keyword: m[1],
+          transform: 'Nessuna rielaborazione: risposta fissa dal manuale.'
+        };
+      }
+    },
+    {
+      name: 'Regola 5 – Parola chiave: Emozioni negative',
+      pattern: /\b(paura|ansia|stress|stressato|stressata|triste|arrabbiato|arrabbiata|stanco|stanca)\b/i,
+      explain: 'Il programma non prova empatia: ha solo intercettato un aggettivo o un nome presente nella lista delle emozioni.',
+      respond: function (m) {
+        return {
+          reply: 'Capisco che questa sensazione pesi. Quando ti capita più spesso?',
+          keyword: m[1],
+          transform: 'Nessuna rielaborazione: risposta fissa dal manuale.'
+        };
+      }
+    },
+    {
+      name: 'Regola 6 – Parola chiave: Emozioni positive',
+      pattern: /\b(felice|contento|contenta|bene|entusiasta|sereno|serena)\b/i,
+      explain: 'Ha riconosciuto una parola positiva e ha incollato una risposta di incoraggiamento predefinita.',
+      respond: function (m) {
+        return {
+          reply: 'Mi fa piacere sentirlo! A cosa attribuisci questo momento positivo?',
+          keyword: m[1],
+          transform: 'Nessuna rielaborazione: risposta fissa dal manuale.'
+        };
+      }
+    },
+    {
+      name: 'Regola 7 – Parola chiave: Amici e relazioni',
+      pattern: /\b(amico|amica|amici|amiche|ragazzo|ragazza|compagni|compagno|compagna)\b/i,
+      explain: 'Senza sapere chi sia questa persona, ELIZA usa una frase valida per qualunque relazione umana.',
+      respond: function (m) {
+        return {
+          reply: 'Le relazioni con gli altri sono importanti. Perché mi parli proprio di loro?',
+          keyword: m[1],
+          transform: 'Nessuna rielaborazione: risposta fissa dal manuale.'
+        };
+      }
+    },
+    {
+      name: 'Regola 8 – Parola chiave: Intelligenza / Macchina',
+      pattern: /\b(intelligente|umano|umana|pensi|capisci|robot|macchina|ia|intelligenza artificiale|computer)\b/i,
+      explain: 'Quando l\'utente mette in dubbio la sua natura, ELIZA rilancia con una domanda vaga per evitare di rispondere nel merito.',
+      respond: function (m) {
+        return {
+          reply: 'Ti stai chiedendo se io sia davvero in grado di capire? Cosa te lo fa pensare?',
+          keyword: m[1],
+          transform: 'Nessuna rielaborazione: risposta fissa dal manuale.'
+        };
+      }
+    },
+    {
+      name: 'Regola 9 – Parole assolute',
+      pattern: /\b(sempre|mai|tutti|nessuno)\b/i,
+      explain: 'Le parole assolute sono facili da intercettare per sembrare un interlocutore acuto e profondo.',
+      respond: function (m) {
+        return {
+          reply: 'Usi una parola molto assoluta ("' + m[1].toLowerCase() + '"). Riesci a pensare a un\'eccezione?',
+          keyword: m[1],
+          transform: 'Inserita la parola trovata in un modello fisso.'
+        };
+      }
+    },
+    {
+      name: 'Regola 10 – Saluti',
+      pattern: /\b(ciao|salve|buongiorno|buonasera|ehi)\b/i,
+      explain: 'Semplice riconoscimento di un saluto iniziale.',
+      respond: function (m) {
+        return {
+          reply: 'Ciao! Di cosa ti piacerebbe parlare oggi?',
+          keyword: m[1],
+          transform: 'Nessuna rielaborazione: saluto standard.'
+        };
+      }
+    }
+  ];
+
+  function analyzeMessage(text) {
+    for (let i = 0; i < rules.length; i++) {
+      const match = text.match(rules[i].pattern);
+      if (match) {
+        const res = rules[i].respond(match);
+        return {
+          reply: res.reply,
+          ruleName: rules[i].name,
+          keyword: res.keyword,
+          transform: res.transform,
+          explain: rules[i].explain,
+          isFallback: false
+        };
+      }
+    }
+    const reply = fallbacks[fallbackIndex % fallbacks.length];
+    fallbackIndex++;
+    return {
+      reply: reply,
+      ruleName: 'Regola di ripiego (Fallback)',
+      keyword: 'Nessuna parola chiave riconosciuta',
+      transform: 'Scelta una frase generica a rotazione dall\'elenco.',
+      explain: 'ELIZA non ha riconosciuto nessuna parola del suo dizionario, ma invece di dire "non ho capito" usa una frase vaga per mantenere viva l\'illusione.',
+      isFallback: true
+    };
+  }
+
+  function appendMessage(text, type) {
+    const div = document.createElement('div');
+    div.className = 'msg ' + (type === 'user' ? 'msg-user' : 'msg-bot');
+    div.textContent = text;
+    messagesEl.appendChild(div);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function renderDebug(userText, result) {
+    const badgeClass = result.isFallback ? 'xray-badge-warn' : 'xray-badge-ok';
+    debugEl.innerHTML =
+      '<div class="xray-step">' +
+        '<span class="xray-label">1. Testo ricevuto</span>' +
+        '<code>' + escapeHtml(userText) + '</code>' +
+      '</div>' +
+      '<div class="xray-step">' +
+        '<span class="xray-label">2. Regola attivata</span>' +
+        '<span class="xray-badge ' + badgeClass + '">' + escapeHtml(result.ruleName) + '</span>' +
+      '</div>' +
+      '<div class="xray-step">' +
+        '<span class="xray-label">3. Parola chiave trovata</span>' +
+        '<strong>' + escapeHtml(result.keyword) + '</strong>' +
+      '</div>' +
+      '<div class="xray-step">' +
+        '<span class="xray-label">4. Trasformazione applicata</span>' +
+        '<span>' + escapeHtml(result.transform) + '</span>' +
+      '</div>' +
+      '<div class="info-box xray-note">' +
+        '<strong>Il trucco svelato:</strong> ' + escapeHtml(result.explain) +
+      '</div>';
+  }
+
+  function handleSend(text) {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+    appendMessage(trimmed, 'user');
+    const result = analyzeMessage(trimmed);
+    appendMessage(result.reply, 'bot');
+    renderDebug(trimmed, result);
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    handleSend(input.value);
+    input.value = '';
+    input.focus();
+  });
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      handleSend(chip.getAttribute('data-text'));
+    });
+  });
+
+  resetBtn.addEventListener('click', function () {
+    messagesEl.innerHTML = '<div class="msg msg-bot">Ciao! Sono ELIZA. Raccontami come stai o cosa ti passa per la testa oggi.</div>';
+    debugEl.innerHTML = '<p class="xray-empty">Scrivi un messaggio a sinistra per vedere in tempo reale quale regola fissa si attiva.</p>';
+    fallbackIndex = 0;
+  });
+})();
+</script>
 
       <section class="card">
         <h2>Diario di bordo</h2>
