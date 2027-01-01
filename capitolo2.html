@@ -67,144 +67,148 @@
         </a>
       </section>
 
-      <!-- 2. Concetti chiave e materiali di studio -->
-      <section class="card">
-        <h2>Concetti chiave e materiali di studio (2 Missioni)</h2>
-        <p>
-          Come fa un navigatore GPS a trovare il percorso più veloce tra migliaia di strade, o un computer
-          a battere un essere umano a scacchi senza avere "intuizione"? Il <strong>Capitolo 2</strong> spiega
-          che, per risolvere un problema, l'IA deve prima tradurlo in un modello matematico ordinato.
-          Per affrontarlo senza fretta, dividete le 2 ore in <strong>due missioni</strong>:
-        </p>
+     <section class="card">
+  <h2>Concetti chiave e materiali di studio</h2>
+  <p>
+    Prima di leggere parole complicate come <em>"spazio degli stati"</em> o <em>"algoritmo Minimax"</em>,
+    il modo migliore per capire il Capitolo 2 è <strong>provare a giocare</strong>. Nel corso
+    <em>Elements of AI</em> incontrerete tre giochi famosi: provateli prima con carta e matita nel vostro
+    gruppo da 3, usando solo il vostro intuito!
+  </p>
 
-        <div class="mission-box">
-          <h3>Missione 1 (Ora 1) – Labirinti e Spazio degli Stati (Sezioni I e II)</h3>
-          <p>
-            Nella prima parte del capitolo imparerai a rappresentare un problema come una mappa di punti collegati:
-          </p>
-          <ul>
-            <li><strong>Stato:</strong> è una "fotografia" precisa della situazione in un certo istante (es. su quale riva del fiume si trovano il lupo, la capra e il cavolo).</li>
-            <li><strong>Transizione:</strong> è una singola mossa valida che ti permette di passare da uno stato a un altro.</li>
-            <li><strong>Spazio degli stati:</strong> è l'insieme di <em>tutte</em> le situazioni possibili e dei collegamenti tra loro. Risolvere il problema significa trovare un percorso dallo <strong>stato iniziale</strong> allo <strong>stato obiettivo</strong> evitando i vicoli ciechi.</li>
-            <li><strong>Costi e ricerca:</strong> nei problemi reali (come una mappa stradale) non basta arrivare a destinazione, ma bisogna scegliere il percorso con il <em>costo</em> minore (meno chilometri o meno minuti).</li>
-          </ul>
-        </div>
+  <!-- Parte 1: I 3 giochi spiegati semplice -->
+  <h3>Prima di studiare: conosci i 3 giochi del capitolo</h3>
+  <div class="roles-grid">
+    <div class="role-card">
+      <span class="role-tag">Gioco 1</span>
+      <h3>L'attraversamento del fiume</h3>
+      <p>
+        Un contadino deve portare dall'altra parte di un fiume un <strong>pollo</strong>, una <strong>volpe</strong>
+        e un sacco di <strong>mangime</strong> (in altre versioni: lupo, capra e cavolo). Sulla barca ci sta solo
+        lui più <em>un solo</em> passeggero alla volta. Se li lascia soli sulla stessa riva, la volpe mangia il pollo
+        e il pollo mangia il mangime. <strong>Sfida:</strong> riuscite a portarli tutti salvi dall'altra parte?
+      </p>
+    </div>
 
-        <div class="mission-box">
-          <h3>Missione 2 (Ora 2) – Alberi di gioco e Algoritmo Minimax (Sezione III)</h3>
-          <p>
-            Quando c'è un <strong>avversario</strong> che vuole farti perdere (come nel Tris o negli Scacchi),
-            non basta cercare un percorso: bisogna prevedere le sue contromosse. L'IA costruisce un
-            <strong>albero di gioco</strong> con tutte le partite possibili e usa l'<strong>algoritmo Minimax</strong>:
-          </p>
-          <ul>
-            <li><strong>Giocatore MAX (noi):</strong> vuole ottenere il punteggio più <strong>ALTO</strong> possibile (es. <code>+1</code> vittoria).</li>
-            <li><strong>Giocatore MIN (l'avversario):</strong> vuole costringerci al punteggio più <strong>BASSO</strong> possibile (es. <code>-1</code> sconfitta).</li>
-            <li><strong>La regola d'oro di Minimax:</strong> l'albero non si risolve mai dall'alto verso il basso, ma <strong>sempre dal basso verso l'alto</strong>, partendo dai risultati finali (le foglie) e risalendo un piano alla volta.</li>
-            <li><strong>Limiti computazionali ed euristiche:</strong> nei giochi complessi come gli scacchi l'albero completo ha più combinazioni degli atomi nell'universo! Per questo il computer si ferma a una certa profondità e usa una <strong>funzione euristica</strong> (una stima intelligente di chi sta vincendo) e la potatura <em>Alpha-Beta</em> per ignorare i rami inutili.</li>
-          </ul>
-        </div>
+    <div class="role-card">
+      <span class="role-tag">Gioco 2</span>
+      <h3>Le Torri di Hanoi</h3>
+      <p>
+        Ci sono <strong>3 paletti</strong> e 3 dischi di dimensioni diverse impilati sul primo paletto (il più grande
+        in basso, il più piccolo in cima). L'obiettivo è spostare l'intera torre sul terzo paletto seguendo due regole:
+        si muove <strong>un solo disco alla volta</strong> e non si può mai mettere un disco più grande sopra uno più piccolo.
+        <strong>Sfida:</strong> provate su carta a trovare la sequenza di mosse!
+      </p>
+    </div>
 
-        <h3>Gli esercizi previsti sulla piattaforma (Capitolo 2)</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Sezione</th>
-                <th>Argomento</th>
-                <th>Cosa vi viene chiesto di fare in gruppo</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Sezione I</strong><br>Ricerca e risoluzione di problemi</td>
-                <td>Attraversamento del fiume &amp; Torri di Hanoi</td>
-                <td>Individuare tutte le transizioni valide in uno spazio degli stati e contare o tracciare le mosse corrette per arrivare allo stato finale.</td>
-              </tr>
-              <tr>
-                <td><strong>Sezione II</strong><br>Risoluzione di problemi con l'IA</td>
-                <td>Percorsi e ricerca su grafo</td>
-                <td>Esplorare un diagramma di stati per trovare il percorso più breve (o capire perché alcune strategie esplorano più nodi di altre).</td>
-              </tr>
-              <tr>
-                <td><strong>Sezione III</strong><br>Ricerca e giochi</td>
-                <td>Albero del Tris &amp; Algoritmo Minimax</td>
-                <td>Completare i valori dei nodi di un albero di gioco applicando Minimax (dal basso verso l'alto) e riflettere sui limiti nei giochi complessi.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+    <div class="role-card">
+      <span class="role-tag">Gioco 3</span>
+      <h3>Il Tris (Tic-Tac-Toe)</h3>
+      <p>
+        Lo conoscete già: griglia 3×3, vince chi allinea tre simboli uguali. Ma provate a chiedervi:
+        <em>perché due giocatori esperti finiscono sempre in pareggio?</em> Perché prima di segnare una casella,
+        immaginano mentalmente la mossa migliore che farà l'avversario al turno dopo.
+      </p>
+    </div>
+  </div>
 
-      <!-- 3. Attività interattiva: Allenatore visuale Minimax -->
-      <section class="card">
-        <h2>Attività interattiva: Allenatore visuale di Minimax</h2>
-        <p>
-          Prima di affrontare l'esercizio di Minimax su <em>Elements of AI</em>, allenatevi qui senza paura di sbagliare!
-          Partite <strong>dal basso verso l'alto</strong>: prima scegliete i due valori al <strong>Piano MIN</strong>
-          (l'avversario sceglie sempre il numero più <em>piccolo</em>), poi sbloccate il <strong>Piano MAX</strong>
-          in cima (voi scegliete il numero più <em>grande</em>).
-        </p>
+  <!-- Parte 2: Le 2 Missioni -->
+  <div class="mission-box">
+    <h3>Missione 1 (Ora 1) – Labirinti e Spazio degli Stati (Sezioni I e II)</h3>
+    <p>
+      Quando avete provato a risolvere l'attraversamento del fiume o le Torri di Hanoi, avete fatto dei tentativi,
+      siete finiti in qualche vicolo cieco e siete tornati indietro. Un computer non ha "intuito", quindi per fare
+      la stessa cosa trasforma il gioco in una <strong>mappa</strong>:
+    </p>
+    <ul>
+      <li><strong>Stato:</strong> è una "fotografia" del gioco in un preciso momento (es. dove sono i 3 dischi in questo istante).</li>
+      <li><strong>Transizione:</strong> è una singola mossa valida che ti porta da una fotografia alla successiva.</li>
+      <li><strong>Spazio degli stati:</strong> è la mappa completa di tutte le situazioni possibili collegate tra loro. Risolvere il gioco significa trovare una strada dallo <em>stato iniziale</em> allo <em>stato finale</em>.</li>
+    </ul>
+  </div>
 
-        <div class="minimax-bar">
-          <div class="minimax-score">Alberi risolti: <strong id="mm-solved">0</strong></div>
-          <button type="button" id="mm-new-btn" class="eliza-reset-btn">Genera nuovo albero</button>
-        </div>
+  <div class="mission-box">
+    <h3>Missione 2 (Ora 2) – Alberi di gioco e Algoritmo Minimax (Sezione III)</h3>
+    <p>
+      Nel Tris, a differenza delle Torri di Hanoi, c'è un <strong>avversario</strong> che vuole farti perdere.
+      Per batterti (o almeno pareggiare), il computer disegna un <strong>albero delle partite possibili</strong>
+      e assegna un punteggio a ogni finale: <code>+1</code> se vince lui, <code>0</code> se pareggia, <code>-1</code> se vinci tu.
+    </p>
+    <ul>
+      <li>L'algoritmo si chiama <strong>Minimax</strong> perché alterna due obiettivi: quando tocca al computer sceglie la mossa con il punteggio più <strong>alto (MAX)</strong>; quando immagina il tuo turno, dà per scontato che tu sceglierai la mossa che lo mette più in difficoltà, cioè il punteggio più <strong>basso (MIN)</strong>.</li>
+      <li>Nei giochi enormi come gli scacchi o il Go è impossibile calcolare tutte le mosse fino alla fine: per questo l'IA si ferma dopo qualche turno e usa una stima approssimativa chiamata <strong>funzione euristica</strong>.</li>
+    </ul>
+  </div>
 
-        <div id="mm-feedback" class="info-box mm-feedback">
-          <strong>Passo 1:</strong> inizia dal <strong>Piano 2 (MIN)</strong>. Clicca il numero più basso in ciascuno dei due rami.
-        </div>
+  <h3>Gli esercizi previsti sulla piattaforma (Capitolo 2)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Sezione</th>
+          <th>Gioco / Argomento</th>
+          <th>Cosa vi viene chiesto di fare in gruppo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Sezione I</strong></td>
+          <td>Attraversamento del fiume &amp; Torri di Hanoi</td>
+          <td>Individuare le mosse valide (transizioni) e tracciare il percorso corretto nello spazio degli stati.</td>
+        </tr>
+        <tr>
+          <td><strong>Sezione II</strong></td>
+          <td>Ricerca su mappa / grafo</td>
+          <td>Trovare il percorso più breve su una mappa di stati collegati tra loro.</td>
+        </tr>
+        <tr>
+          <td><strong>Sezione III</strong></td>
+          <td>Tris &amp; Algoritmo Minimax</td>
+          <td>Completare i punteggi di un piccolo albero di gioco e capire i limiti del calcolo nei giochi complessi.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
-        <div class="mm-tree">
-          <!-- Livello 0: MAX -->
-          <div class="mm-level">
-            <div class="mm-level-label mm-label-max">Piano 3 • MAX (sceglie il più ALTO ▲)</div>
-            <div class="mm-nodes-row">
-              <div class="mm-node mm-node-max" id="node-root">
-                <div class="mm-node-title">Radice (MAX)</div>
-                <div class="mm-node-body" id="root-body">
-                  <span class="mm-locked">Completa prima i due nodi MIN qui sotto</span>
-                </div>
-              </div>
-            </div>
-          </div>
+     <section class="card">
+  <h2>Attività interattiva: Sfida Minimax a Tris (ai "raggi X")</h2>
+  <p>
+    Gioca a Tris contro il computer: tu sei <strong>X</strong>, il computer è <strong>O</strong> e usa
+    l'algoritmo <strong>Minimax</strong>. Prova a batterlo! Attivando i <strong>"raggi X"</strong> qui sotto,
+    puoi vedere in diretta il punteggio che il computer calcola per ogni casella libera prima di scegliere la sua mossa.
+  </p>
 
-          <div class="mm-connector-top">▲ risale verso MAX ▲</div>
+  <div class="ttt-controls">
+    <label class="ttt-toggle">
+      <input type="checkbox" id="ttt-xray-toggle" checked>
+      <span>Mostra i "raggi X" di Minimax sulle caselle</span>
+    </label>
+    <button type="button" id="ttt-reset" class="eliza-reset-btn">Nuova partita</button>
+  </div>
 
-          <!-- Livello 1: MIN -->
-          <div class="mm-level">
-            <div class="mm-level-label mm-label-min">Piano 2 • MIN (sceglie il più BASSO ▼)</div>
-            <div class="mm-branches">
-              <!-- Ramo Sinistro -->
-              <div class="mm-branch">
-                <div class="mm-node mm-node-min" id="node-m1">
-                  <div class="mm-node-title">Ramo Sinistro (MIN)</div>
-                  <div class="mm-node-body" id="m1-body"></div>
-                </div>
-                <div class="mm-connector-sub">▲ scegli tra le due foglie ▲</div>
-                <div class="mm-leaves">
-                  <div class="mm-leaf" id="leaf-0">0</div>
-                  <div class="mm-leaf" id="leaf-1">0</div>
-                </div>
-              </div>
+  <div class="ttt-layout">
+    <!-- Griglia Tris -->
+    <div class="ttt-board-wrap">
+      <div id="ttt-board" class="ttt-board" aria-label="Griglia del Tris"></div>
+      <div id="ttt-status" class="ttt-status">Tocca a te (<strong>X</strong>): clicca una casella per iniziare!</div>
+    </div>
 
-              <!-- Ramo Destro -->
-              <div class="mm-branch">
-                <div class="mm-node mm-node-min" id="node-m2">
-                  <div class="mm-node-title">Ramo Destro (MIN)</div>
-                  <div class="mm-node-body" id="m2-body"></div>
-                </div>
-                <div class="mm-connector-sub">▲ scegli tra le due foglie ▲</div>
-                <div class="mm-leaves">
-                  <div class="mm-leaf" id="leaf-2">0</div>
-                  <div class="mm-leaf" id="leaf-3">0</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
+    <!-- Pannello spiegazione visiva -->
+    <div class="ttt-panel">
+      <h3>Cosa sta "pensando" il computer?</h3>
+      <div class="ttt-legend">
+        <span class="ttt-pill pill-win">+1 = Vince il PC (O)</span>
+        <span class="ttt-pill pill-draw">0 = Pareggio</span>
+        <span class="ttt-pill pill-lose">-1 = Vinci tu (X)</span>
+      </div>
+      <div id="ttt-log" class="ttt-log">
+        Fai la tua prima mossa sulla griglia a sinistra: il computer analizzerà tutte le partite future possibili
+        e ti mostrerà qui il punteggio di ogni casella.
+      </div>
+    </div>
+  </div>
+</section>
       <!-- 4. Paracadute di indizi -->
       <section class="card">
         <h2>Paracadute di indizi (apri solo se vi bloccate!)</h2>
@@ -412,346 +416,194 @@
     </main>
   </div>
 
-  <!-- Script 1: Allenatore visuale Minimax -->
-  <script>
-  (function () {
-    const feedbackEl = document.getElementById('mm-feedback');
-    const solvedEl = document.getElementById('mm-solved');
-    const newBtn = document.getElementById('mm-new-btn');
-    const m1Body = document.getElementById('m1-body');
-    const m2Body = document.getElementById('m2-body');
-    const rootBody = document.getElementById('root-body');
-    const nodeM1 = document.getElementById('node-m1');
-    const nodeM2 = document.getElementById('node-m2');
-    const nodeRoot = document.getElementById('node-root');
+<script>
+(function () {
+  const boardEl = document.getElementById('ttt-board');
+  const statusEl = document.getElementById('ttt-status');
+  const logEl = document.getElementById('ttt-log');
+  const resetBtn = document.getElementById('ttt-reset');
+  const xrayToggle = document.getElementById('ttt-xray-toggle');
 
-    let leaves = [];
-    let m1Solved = null;
-    let m2Solved = null;
-    let rootSolved = false;
-    let solvedCount = 0;
+  const winLines = [
+    [0, 1, 2], [3, 4, 5], [6, 7, 8],
+    [0, 3, 6], [1, 4, 7], [2, 5, 8],
+    [0, 4, 8], [2, 4, 6]
+  ];
 
-    function randomDistinctPair() {
-      const a = Math.floor(Math.random() * 19) - 9; // da -9 a +9
-      let b = a;
-      while (b === a) {
-        b = Math.floor(Math.random() * 19) - 9;
-      }
-      return [a, b];
-    }
+  let board = Array(9).fill('');
+  let gameOver = false;
+  let lastScores = {};
+  let lastAiMove = null;
 
-    function setFeedback(html, stateClass) {
-      feedbackEl.className = 'info-box mm-feedback ' + (stateClass || '');
-      feedbackEl.innerHTML = html;
-    }
-
-    function createChoiceButtons(container, options, correctVal, onCorrect, onWrong) {
-      container.innerHTML = '';
-      const wrap = document.createElement('div');
-      wrap.className = 'mm-choice-wrap';
-
-      options.forEach(function (val) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'mm-choice-btn';
-        btn.textContent = val > 0 ? '+' + val : String(val);
-        btn.addEventListener('click', function () {
-          if (val === correctVal) {
-            onCorrect(val);
-          } else {
-            btn.classList.add('mm-wrong');
-            setTimeout(function () { btn.classList.remove('mm-wrong'); }, 500);
-            onWrong(val, correctVal);
-          }
-        });
-        wrap.appendChild(btn);
-      });
-
-      container.appendChild(wrap);
-    }
-
-    function formatNum(n) {
-      return n > 0 ? '+' + n : String(n);
-    }
-
-    function checkUnlockRoot() {
-      if (m1Solved !== null && m2Solved !== null) {
-        const correctRoot = Math.max(m1Solved, m2Solved);
-        setFeedback(
-          '<strong>Passo 2:</strong> bravissimi! Ora salite al <strong>Piano 3 (MAX)</strong>. Scegliete il numero più <strong>ALTO</strong> tra ' +
-          formatNum(m1Solved) + ' e ' + formatNum(m2Solved) + '.',
-          'mm-fb-info'
-        );
-
-        const opts = m1Solved === m2Solved ? [m1Solved] : [m1Solved, m2Solved];
-        createChoiceButtons(
-          rootBody,
-          opts,
-          correctRoot,
-          function (val) {
-            rootSolved = true;
-            solvedCount++;
-            solvedEl.textContent = String(solvedCount);
-            nodeRoot.classList.add('mm-done');
-            rootBody.innerHTML = '<span class="mm-result">' + formatNum(val) + '</span>';
-            setFeedback(
-              '<strong>Albero completato!</strong> MAX sceglie <strong>' + formatNum(val) +
-              '</strong> perché è il punteggio più alto garantito anche se l\'avversario (MIN) gioca nel modo migliore per lui. Clicca su <em>Genera nuovo albero</em> per riprovare!',
-              'mm-fb-ok'
-            );
-          },
-          function (picked, correct) {
-            setFeedback(
-              '<strong>Quasi!</strong> Al Piano 3 tocca a <strong>MAX</strong> (tu), che vuole il numero più <strong>ALTO</strong>. Tra ' +
-              formatNum(m1Solved) + ' e ' + formatNum(m2Solved) + ', ' + formatNum(picked) + ' è il più basso. Riprova!',
-              'mm-fb-warn'
-            );
-          }
-        );
+  function checkWinner(b) {
+    for (let i = 0; i < winLines.length; i++) {
+      const [a, c, d] = winLines[i];
+      if (b[a] && b[a] === b[c] && b[a] === b[d]) {
+        return { winner: b[a], line: winLines[i] };
       }
     }
+    if (b.every(function (cell) { return cell !== ''; })) {
+      return { winner: 'draw', line: [] };
+    }
+    return null;
+  }
 
-    function initTree() {
-      const p1 = randomDistinctPair();
-      let p2 = randomDistinctPair();
-      // Evita che i due minimi siano uguali così il passo finale MAX ha sempre due scelte diverse
-      while (Math.min(p1[0], p1[1]) === Math.min(p2[0], p2[1])) {
-        p2 = randomDistinctPair();
-      }
-      leaves = [p1[0], p1[1], p2[0], p2[1]];
-      m1Solved = null;
-      m2Solved = null;
-      rootSolved = false;
-
-      nodeM1.classList.remove('mm-done');
-      nodeM2.classList.remove('mm-done');
-      nodeRoot.classList.remove('mm-done');
-      rootBody.innerHTML = '<span class="mm-locked">Completa prima i due nodi MIN qui sotto</span>';
-
-      for (let i = 0; i < 4; i++) {
-        document.getElementById('leaf-' + i).textContent = formatNum(leaves[i]);
-      }
-
-      const min1 = Math.min(leaves[0], leaves[1]);
-      const min2 = Math.min(leaves[2], leaves[3]);
-
-      createChoiceButtons(
-        m1Body,
-        [leaves[0], leaves[1]],
-        min1,
-        function (val) {
-          m1Solved = val;
-          nodeM1.classList.add('mm-done');
-          m1Body.innerHTML = '<span class="mm-result">' + formatNum(val) + '</span>';
-          setFeedback(
-            '<strong>Esatto!</strong> Nel ramo sinistro tocca a <strong>MIN</strong>, che sceglie il numero più basso: <strong>' + formatNum(val) + '</strong>.',
-            'mm-fb-ok'
-          );
-          checkUnlockRoot();
-        },
-        function (picked) {
-          setFeedback(
-            '<strong>Attenzione!</strong> Qui tocca a <strong>MIN</strong> (l\'avversario), che sceglie sempre il numero più <strong>BASSO</strong>. ' +
-            formatNum(picked) + ' è il più alto: riprova!',
-            'mm-fb-warn'
-          );
-        }
-      );
-
-      createChoiceButtons(
-        m2Body,
-        [leaves[2], leaves[3]],
-        min2,
-        function (val) {
-          m2Solved = val;
-          nodeM2.classList.add('mm-done');
-          m2Body.innerHTML = '<span class="mm-result">' + formatNum(val) + '</span>';
-          setFeedback(
-            '<strong>Esatto!</strong> Nel ramo destro tocca a <strong>MIN</strong>, che sceglie il numero più basso: <strong>' + formatNum(val) + '</strong>.',
-            'mm-fb-ok'
-          );
-          checkUnlockRoot();
-        },
-        function (picked) {
-          setFeedback(
-            '<strong>Attenzione!</strong> Qui tocca a <strong>MIN</strong> (l\'avversario), che sceglie sempre il numero più <strong>BASSO</strong>. ' +
-            formatNum(picked) + ' è il più alto: riprova!',
-            'mm-fb-warn'
-          );
-        }
-      );
-
-      setFeedback(
-        '<strong>Passo 1:</strong> inizia dal <strong>Piano 2 (MIN)</strong>. Clicca il numero più basso in ciascuno dei due rami.',
-        ''
-      );
+  function minimax(b, isMaximizing) {
+    const res = checkWinner(b);
+    if (res) {
+      if (res.winner === 'O') return 1;
+      if (res.winner === 'X') return -1;
+      return 0;
     }
 
-    newBtn.addEventListener('click', initTree);
-    initTree();
-  })();
-  </script>
-
-  <!-- Script 2: Diario di Bordo PDF (jsPDF) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script>
-  (function () {
-    const form = document.getElementById('diario-form');
-    const dateInput = document.getElementById('d-data');
-
-    if (dateInput && !dateInput.value) {
-      dateInput.value = new Date().toISOString().split('T')[0];
-    }
-
-    function cleanText(str) {
-      return (str || '')
-        .replace(/[\u2018\u2019]/g, "'")
-        .replace(/[\u201C\u201D]/g, '"')
-        .replace(/[\u2013\u2014]/g, '-')
-        .trim();
-    }
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-
-      if (!window.jspdf || !window.jspdf.jsPDF) {
-        alert('Errore nel caricamento del generatore PDF. Controlla la connessione internet e riprova.');
-        return;
-      }
-
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF({ unit: 'mm', format: 'a4' });
-
-      const nome = cleanText(document.getElementById('d-nome').value);
-      const classe = cleanText(document.getElementById('d-classe').value);
-      const dataRaw = document.getElementById('d-data').value;
-      const dataFormatted = dataRaw ? dataRaw.split('-').reverse().join('/') : '';
-      const compagni = cleanText(document.getElementById('d-compagni').value) || 'Non indicati';
-      const ruolo1 = cleanText(document.getElementById('d-ruolo1').value) || '-';
-      const ruolo2 = cleanText(document.getElementById('d-ruolo2').value) || '-';
-      const autovalEl = document.querySelector('input[name="d-autoval"]:checked');
-      const autoval = autovalEl ? cleanText(autovalEl.value) : 'Non indicata';
-
-      const marginX = 18;
-      const maxWidth = 174;
-      const pageBottom = 278;
-      let y = 20;
-
-      function checkPageBreak(neededHeight) {
-        if (y + neededHeight > pageBottom) {
-          doc.addPage();
-          y = 20;
+    if (isMaximizing) {
+      let best = -Infinity;
+      for (let i = 0; i < 9; i++) {
+        if (b[i] === '') {
+          b[i] = 'O';
+          const score = minimax(b, false);
+          b[i] = '';
+          if (score > best) best = score;
         }
       }
-
-      // Intestazione
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(16);
-      doc.setTextColor(29, 78, 216);
-      doc.text('UdA Elements of AI - Diario di Bordo', marginX, y);
-      y += 7;
-
-      doc.setFontSize(11);
-      doc.setTextColor(71, 85, 105);
-      doc.text('Capitolo 2: Risoluzione dei problemi di IA', marginX, y);
-      y += 8;
-
-      // Riquadro dati studente e gruppo
-      doc.setDrawColor(203, 213, 225);
-      doc.setFillColor(248, 250, 252);
-      doc.roundedRect(marginX, y, maxWidth, 21, 2, 2, 'FD');
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(9.5);
-      doc.setTextColor(30, 41, 59);
-      doc.text('Studente: ' + nome, marginX + 4, y + 6);
-      doc.text('Classe: ' + classe, marginX + 105, y + 6);
-      doc.text('Data: ' + dataFormatted, marginX + 138, y + 6);
-      doc.setFont('helvetica', 'normal');
-      doc.text('Gruppo: ' + compagni + '  |  Ruoli: Ora 1 (' + ruolo1 + '), Ora 2 (' + ruolo2 + ')', marginX + 4, y + 14);
-      y += 28;
-
-      function addSectionTitle(title) {
-        checkPageBreak(14);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(11.5);
-        doc.setTextColor(29, 78, 216);
-        doc.text(cleanText(title), marginX, y);
-        y += 2;
-        doc.setDrawColor(226, 232, 240);
-        doc.line(marginX, y, marginX + maxWidth, y);
-        y += 6;
-      }
-
-      function addQA(question, answer) {
-        const qLines = doc.splitTextToSize(cleanText(question), maxWidth);
-        const ansText = cleanText(answer) || '(Nessuna risposta inserita)';
-        const aLines = doc.splitTextToSize(ansText, maxWidth);
-
-        checkPageBreak((qLines.length * 5) + 12);
-
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(9.5);
-        doc.setTextColor(30, 41, 59);
-        doc.text(qLines, marginX, y);
-        y += qLines.length * 4.8 + 1.5;
-
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(10);
-        doc.setTextColor(51, 65, 85);
-
-        for (let i = 0; i < aLines.length; i++) {
-          checkPageBreak(6);
-          doc.text(aLines[i], marginX, y);
-          y += 5;
+      return best;
+    } else {
+      let best = Infinity;
+      for (let i = 0; i < 9; i++) {
+        if (b[i] === '') {
+          b[i] = 'X';
+          const score = minimax(b, true);
+          b[i] = '';
+          if (score < best) best = score;
         }
-        y += 5;
+      }
+      return best;
+    }
+  }
+
+  function renderBoard(winLine) {
+    boardEl.innerHTML = '';
+    const showXray = xrayToggle.checked;
+
+    for (let i = 0; i < 9; i++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ttt-cell';
+      if (board[i] === 'X') btn.classList.add('cell-x');
+      if (board[i] === 'O') btn.classList.add('cell-o');
+      if (winLine && winLine.indexOf(i) !== -1) btn.classList.add('cell-win');
+      if (i === lastAiMove) btn.classList.add('cell-last-ai');
+
+      const symbolSpan = document.createElement('span');
+      symbolSpan.className = 'ttt-symbol';
+      symbolSpan.textContent = board[i];
+      btn.appendChild(symbolSpan);
+
+      // Mostra il punteggio Minimax sulle caselle valutate nell'ultimo turno del PC
+      if (showXray && lastScores[i] !== undefined) {
+        const scoreTag = document.createElement('span');
+        const val = lastScores[i];
+        scoreTag.className = 'ttt-score ' + (val === 1 ? 'sc-win' : val === 0 ? 'sc-draw' : 'sc-lose');
+        scoreTag.textContent = val > 0 ? '+1' : String(val);
+        btn.appendChild(scoreTag);
       }
 
-      addSectionTitle('Sezione A - Missione 1: Spazio degli stati');
-      addQA(
-        '1. Spiegazione ed esempio di stato, transizione e spazio degli stati:',
-        document.getElementById('d-q1').value
-      );
-
-      addSectionTitle('Sezione B - Missione 2: Giochi e Minimax');
-      addQA(
-        '2. Algoritmo Minimax (dal basso verso l\'alto, differenza tra MAX e MIN):',
-        document.getElementById('d-q2').value
-      );
-      addQA(
-        '3. Limiti computazionali nei giochi complessi (scacchi/Go) e ruolo delle euristiche:',
-        document.getElementById('d-q3').value
-      );
-
-      addSectionTitle('Sezione C - Lavoro di gruppo e Riflessione civica');
-      addQA(
-        '4. Esercizio piu difficile e strategia usata dal gruppo per sbloccarlo:',
-        document.getElementById('d-q4').value
-      );
-      addQA(
-        '5. Riflessione civica: rischi nel ridurre problemi umani complessi a un punteggio algoritmico:',
-        document.getElementById('d-q5').value
-      );
-
-      addSectionTitle('Sezione D - Ponte verso Genially e Autovalutazione');
-      addQA(
-        '6. Idea di scelta/bivio narrativo per il gioco su Genially:',
-        document.getElementById('d-q6').value
-      );
-      addQA(
-        '7. Livello di sicurezza sui concetti del Capitolo 2:',
-        autoval
-      );
-
-      const note = cleanText(document.getElementById('d-note').value);
-      if (note) {
-        addQA('Note o dubbi per il docente:', note);
+      if (board[i] !== '' || gameOver) {
+        btn.disabled = true;
+      } else {
+        btn.addEventListener('click', function () { handlePlayerMove(i); });
       }
+      boardEl.appendChild(btn);
+    }
+  }
 
-      const safeName = nome.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '') || 'Studente';
-      doc.save('Diario_Cap2_' + safeName + '.pdf');
-    });
-  })();
-  </script>
+  function handlePlayerMove(index) {
+    if (gameOver || board[index] !== '') return;
+
+    board[index] = 'X';
+    lastScores = {};
+    lastAiMove = null;
+
+    let res = checkWinner(board);
+    if (res) {
+      finishGame(res);
+      return;
+    }
+
+    // Turno del computer (O) con Minimax
+    let bestScore = -Infinity;
+    let bestMove = -1;
+    const scores = {};
+
+    for (let i = 0; i < 9; i++) {
+      if (board[i] === '') {
+        board[i] = 'O';
+        const score = minimax(board, false);
+        board[i] = '';
+        scores[i] = score;
+        if (score > bestScore) {
+          bestScore = score;
+          bestMove = i;
+        }
+      }
+    }
+
+    lastScores = scores;
+    lastAiMove = bestMove;
+    board[bestMove] = 'O';
+
+    const row = Math.floor(bestMove / 3) + 1;
+    const col = (bestMove % 3) + 1;
+    const scoreText = bestScore === 1
+      ? '<strong>+1 (vittoria garantita per il PC!)</strong>'
+      : bestScore === 0
+        ? '<strong>0 (pareggio garantito)</strong>'
+        : '<strong>-1 (sconfitta)</strong>';
+
+    logEl.innerHTML =
+      '<p>Il computer ha provato mentalmente tutte le caselle libere e ha scelto <strong>Riga ' + row + ', Colonna ' + col + '</strong>.</p>' +
+      '<p>Valutazione Minimax di questa mossa: ' + scoreText + '.</p>' +
+      '<p class="ttt-tip">Osserva i badge sulle caselle: il computer scarta subito le mosse con <strong>-1</strong> (dove potresti batterlo) e sceglie sempre il punteggio più alto!</p>';
+
+    res = checkWinner(board);
+    if (res) {
+      finishGame(res);
+    } else {
+      statusEl.innerHTML = 'Tocca a te (<strong>X</strong>): prova a trovare un varco!';
+      renderBoard([]);
+    }
+  }
+
+  function finishGame(res) {
+    gameOver = true;
+    if (res.winner === 'O') {
+      statusEl.innerHTML = '<strong>Ha vinto il computer (O)!</strong> Minimax ha trovato una strada verso +1.';
+    } else if (res.winner === 'X') {
+      statusEl.innerHTML = '<strong>Hai vinto tu!</strong> (Impossibile contro Minimax perfetto!)';
+    } else {
+      statusEl.innerHTML = '<strong>Pareggio (0)!</strong> Hai giocato benissimo: contro Minimax perfetto è il miglior risultato possibile.';
+    }
+    renderBoard(res.line);
+  }
+
+  function resetGame() {
+    board = Array(9).fill('');
+    gameOver = false;
+    lastScores = {};
+    lastAiMove = null;
+    statusEl.innerHTML = 'Tocca a te (<strong>X</strong>): clicca una casella per iniziare!';
+    logEl.innerHTML = 'Fai la tua prima mossa sulla griglia a sinistra: il computer analizzerà tutte le partite future possibili e ti mostrerà qui il punteggio di ogni casella.';
+    renderBoard([]);
+  }
+
+  xrayToggle.addEventListener('change', function () {
+    const res = checkWinner(board);
+    renderBoard(res ? res.line : []);
+  });
+
+  resetBtn.addEventListener('click', resetGame);
+  resetGame();
+})();
+</script>
 </body>
 </html>
