@@ -215,6 +215,14 @@ footer {
   border-bottom: 1px solid var(--border);
   background: #000;
 }
+.video-wrap iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
 /* ELIZA a cuore aperto – Stile arioso e pulsanti moderni */
 .eliza-grid {
   display: grid;
